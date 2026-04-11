@@ -2,6 +2,26 @@ import streamlit as st
 import pickle
 import re
 
+# -------- KEEP APP AWAKE --------
+import threading
+import time
+import requests
+
+APP_URL = "https://twitter-review-sentiment-analysis-y9dcxfrxzd74cmacxgx82m.streamlit.app/"
+
+def keep_alive():
+    while True:
+        try:
+            requests.get(APP_URL, timeout=10)
+            print("App pinged")
+        except Exception as e:
+            print("Ping failed:", e)
+        time.sleep(600)  # every 10 minutes
+
+threading.Thread(target=keep_alive, daemon=True).start()
+# --------------------------------
+
+
 # page config
 st.set_page_config(page_title="Twitter Sentiment Analysis", page_icon="🐦")
 
